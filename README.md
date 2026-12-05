@@ -59,6 +59,8 @@ All via environment; see `.env.example`. `APP_ENV` is `development` (default), `
 
 `Dockerfile` builds `server`, `admin` and `seed` into one small image (amd64 or arm64). It is run by the storefront repo's `deploy/compose.yml`, see its `docs/DEPLOYMENT.md`. In a running stack: `docker compose exec api admin create-owner …`, `docker compose exec api seed` (staging only).
 
+`render.yaml` is a Render Blueprint for the free demo (API + free PostgreSQL, storefront on Netlify): see the storefront repo's `docs/DEMO_DEPLOY.md`.
+
 ## Docs
 
 - [HANDOFF.md](HANDOFF.md): current state and next steps.

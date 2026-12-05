@@ -54,6 +54,8 @@ Earlier (2026-10-27):
 - ✅ `APP_ENV=staging`: production safeguards (secure cookies, strong `REVALIDATE_SECRET` and `MOCK_WEBHOOK_SECRET`) with test payments allowed; unknown `APP_ENV` values are refused. Seed is allowed in staging (refused in production); `-dev-reset` stays development only. Test `TestLoadDeployedRules`.
 - ✅ `Dockerfile` (static binaries server/admin/seed on Alpine, non-root, `/data/media`), cross-compiles for linux/arm64. The Compose stack lives in the storefront repo (`deploy/`).
 
+- ✅ Free demo: `render.yaml` Blueprint (Docker web service + free PostgreSQL, Singapore, `APP_ENV=staging`, generated secrets; storefront origin asked at creation). Guide in the storefront repo, `docs/DEMO_DEPLOY.md`. Free-plan limits: sleeps after 15 idle minutes, database expires after 30 days, uploads lost on restart, per-IP limits shared (all traffic arrives via Netlify).
+
 ## Known issues / gaps
 
 - Admin sign-in has no 2FA (owner decision); it is throttled per IP (20/min) on top of the per-account lockout.

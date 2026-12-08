@@ -1,0 +1,41 @@
+# Free demo on Render: the API (Docker, this repo's Dockerfile) and a PostgreSQL database.
+# The storefront runs on Netlify; step-by-step guide: docs/DEMO_DEPLOY.md in the storefront repo.
+# Free-plan limits: the API sleeps after 15 idle minutes (about a minute to wake), the free database
+# expires 30 days after creation, and uploaded images are lost whenever the service restarts.
+databases:
+  - name: pinnacle-verve-db
+    plan: free
+    region: singapore
+    databaseName: pinnacle
+    user: pinnacle
+
+services:
+  - type: web
+    name: pinnacle-verve-api
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/v1/health
+    envVars:
+      # Staging: secure cookies and strong secrets required, test payments allowed.
+      - key: APP_ENV
+        value: staging
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pinnacle-verve-db
+          property: connectionString
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: PAYMENT_PROVIDER
+        value: mock
+      - key: MOCK_WEBHOOK_SECRET
+        generateValue: true
+      # Copy this value into the Netlify site's REVALIDATE_SECRET.
+      - key: REVALIDATE_SECRET
+        generateValue: true
+      # Asked for when the blueprint is created: https://<your-site>.netlify.app
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # https://<your-site>.netlify.app/internal/revalidate
+      - key: STOREFRONT_REVALIDATE_URL
+        sync: false
